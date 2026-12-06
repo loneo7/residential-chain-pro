@@ -131,6 +131,19 @@
         border-radius: 10px; padding: 11px 14px; font-size: 13.5px; margin-top: 16px; color: var(--ink);
       }
       .local-note svg { flex: none; width: 17px; height: 17px; stroke: var(--accent); margin-top: 2px; }
+      .form-err {
+        display: flex; gap: 9px; align-items: flex-start; background: var(--danger-soft);
+        border: 1px solid var(--danger); border-radius: 10px; padding: 11px 14px;
+        font-size: 14px; font-weight: 600; margin-top: 16px; color: var(--danger);
+      }
+      .form-err[hidden] { display: none; }
+      .port-warn {
+        display: flex; gap: 9px; align-items: flex-start; background: var(--surface-2);
+        border: 1px solid var(--line); border-left: 4px solid #d9930d; border-radius: 10px;
+        padding: 11px 14px; font-size: 14px; font-weight: 600; margin-top: 16px; color: var(--ink);
+      }
+      .port-warn[hidden] { display: none; }
+      button[data-copy]:disabled, .out-actions button:disabled { opacity: .45; cursor: not-allowed; }
 
       /* ---------- rule groups ---------- */
       .groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 10px; }
@@ -220,7 +233,33 @@
             <button class="btn primary block" type="submit" id="activateBtn">激活并进入</button>
           </form>
         </div>
-        <p class="gate-fine">还没有授权码？去 <a href="https://loneo7.github.io/" target="_blank" rel="noopener">Lo7 工具实验室</a> 购买（¥88），或联系卖家邮箱 a7758658a@gmail.com 购买 / 补码</p>
+        <p class="gate-fine">还没有授权码？去 <a href="https://loneo7.github.io/" target="_blank" rel="noopener">Lo7 工具实验室</a> 购买（¥88），或联系卖家购买 / 补码：</p>
+<style>
+.lo7c{margin:14px 0;padding:14px 16px;border:1px solid rgba(14,165,233,.55);border-radius:12px;background:rgba(14,165,233,.08);text-align:left}
+.lo7c-xrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.lo7c-label{font-weight:700;font-size:15px}
+.lo7c-x{font-size:22px;font-weight:800;color:#0ea5e9;background:none;border:none;cursor:pointer;padding:2px 4px;font-family:inherit}
+.lo7c-x:hover{text-decoration:underline}
+.lo7c-open{font-size:13px;color:#0ea5e9;text-decoration:none;border:1px solid rgba(14,165,233,.55);padding:3px 10px;border-radius:99px}
+.lo7c-hint{font-size:12px;opacity:.65}
+.lo7c-chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;line-height:1.4;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.lo7c-chip svg{width:12px;height:12px;flex:none}
+.lo7c-chip-x{color:#0ea5e9;border:1px solid rgba(14,165,233,.55);background:rgba(14,165,233,.10);font-weight:600}
+.lo7c-chip-m{opacity:.85;border:1px solid rgba(140,160,180,.5)}
+.lo7c-mrow{margin-top:9px;font-size:14px}
+.lo7c-mail{font-size:15px;color:inherit;background:none;border:none;cursor:pointer;padding:0;font-family:inherit;text-decoration:underline;text-underline-offset:3px}
+.lo7c-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(16px);background:#17202a;color:#fff;padding:10px 20px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99999}
+.lo7c-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+<div class="lo7c" style="max-width:560px;margin-left:auto;margin-right:auto">
+  <div class="lo7c-xrow">
+    <span class="lo7c-label">联系卖家</span>
+    <button type="button" class="lo7c-x" data-lo7c="@tvbwein" title="点击复制 X 账号">@tvbwein</button><span class="lo7c-chip lo7c-chip-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>点击复制</span>
+    <a class="lo7c-open" href="https://x.com/tvbwein" target="_blank" rel="noopener">打开 X 主页 ↗</a>
+    <span class="lo7c-hint">去 X 搜这个名字就能找到我（回复最快）</span>
+  </div>
+  <div class="lo7c-mrow">邮箱：<button type="button" class="lo7c-mail" data-lo7c="a7758658a@gmail.com" title="点击复制邮箱">a7758658a@gmail.com</button> <span class="lo7c-chip lo7c-chip-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>点击复制</span></div>
+</div>
       </section>
 
       <!-- ================= 主功能 ================= -->
@@ -274,6 +313,8 @@
               </div>
             </div>
           </div>
+          <div class="form-err" id="formErr" role="alert" hidden></div>
+          <div class="port-warn" id="portWarn" role="alert" hidden></div>
           <div class="local-note">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
             <span>所有信息只在你本机浏览器里处理和生成，<b>不上传到任何服务器</b>，关掉页面即不保留代理账号密码。</span>
@@ -439,8 +480,8 @@
       }
       var REASON_TEXT = {
         invalid: "授权码不正确，请核对后重试",
-        other_device: "该授权码已在另一台设备激活，一码一机。如需换设备，请联系卖家 a7758658a@gmail.com 解绑",
-        revoked: "该授权码已停用，请联系卖家 a7758658a@gmail.com",
+        other_device: "该授权码已在另一台设备激活，一码一机。如需换设备，请联系卖家解绑（X：@tvbwein / 邮箱 a7758658a@gmail.com）",
+        revoked: "该授权码已停用，请联系卖家（X：@tvbwein / 邮箱 a7758658a@gmail.com）",
         rate_limited: "尝试次数过多，请过几分钟再试"
       };
 
@@ -607,8 +648,8 @@
         var seen = {}, out = [];
         fCustom.value.split(/\r?\n/).forEach(function (line) {
           var d = line.trim().toLowerCase()
-            .replace(/^https?:\/\//, "").replace(/^\*\./, "").replace(/\/.*$/, "").replace(/\.$/, "");
-          if (d && d.indexOf(".") > 0 && !seen[d]) { seen[d] = true; out.push(d); }
+            .replace(/^https?:\/\//, "").replace(/^\*\./, "").replace(/[\/\s].*$/, "").replace(/\.$/, "");
+          if (d && /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(d) && !seen[d]) { seen[d] = true; out.push(d); }
         });
         return out;
       }
@@ -622,10 +663,27 @@
         });
         return acc;
       }
+      function cleanHost(h) {
+        h = (h || "").trim().replace(/\s+/g, "");
+        h = h.replace(/^[a-z][a-z0-9+.-]*:\/\//i, "").replace(/\/.*$/, "");
+        if (h.charAt(0) === "[") {
+          var close = h.indexOf("]");
+          if (close > 0) h = h.slice(1, close);
+        } else if (/^[a-z0-9.-]+:\d+$/i.test(h)) {
+          h = h.slice(0, h.lastIndexOf(":"));
+        }
+        return h;
+      }
+      function cleanPort(p) {
+        p = (p || "").toString().trim();
+        if (!/^\d+$/.test(p)) return "3000";
+        var n = parseInt(p, 10);
+        return (n >= 1 && n <= 65535) ? String(n) : "3000";
+      }
       function vals() {
         return {
-          host: fHost.value.trim() || "proxy.example.com",
-          port: (fPort.value || "").toString().trim() || "3000",
+          host: cleanHost(fHost.value) || "proxy.example.com",
+          port: cleanPort(fPort.value),
           proto: fProto.value,
           relay: fRelay.value,
           user: fUser.value,
@@ -642,7 +700,8 @@
       function buildSrLink(v) {
         var auth = "";
         if (v.user || v.pass) auth = encodeURIComponent(v.user) + ":" + encodeURIComponent(v.pass) + "@";
-        return v.proto + "://" + auth + v.host + ":" + v.port + "#" + encodeURIComponent(NODE_NAME);
+        var host = v.host.indexOf(":") >= 0 ? "[" + v.host + "]" : v.host;
+        return v.proto + "://" + auth + host + ":" + v.port + "#" + encodeURIComponent(NODE_NAME);
       }
       function buildSrModule(v, ids, custom) {
         var lines = [];
@@ -780,7 +839,49 @@
         return L.join("\n");
       }
 
+      function missingFields() {
+        var miss = [];
+        if (!cleanHost(fHost.value)) miss.push("代理地址没填");
+        if (!(fPort.value || "").trim()) miss.push("端口没填");
+        if (!(fUser.value || "").trim()) miss.push("用户名没填");
+        if (!(fPass.value || "").trim()) miss.push("密码没填");
+        return miss;
+      }
+      function portIsBad() {
+        var p = (fPort.value || "").trim();
+        if (!p) return false;
+        if (!/^\d+$/.test(p)) return true;
+        var n = parseInt(p, 10);
+        return n < 1 || n > 65535;
+      }
+      function setGenEnabled(on) {
+        document.querySelectorAll("[data-copy]").forEach(function (b) { b.disabled = !on; });
+        ["dlModule", "dlVerge", "dlFl"].forEach(function (id) { $(id).disabled = !on; });
+      }
       function render() {
+        var errBox = $("formErr"), warnBox = $("portWarn");
+        if (portIsBad()) {
+          warnBox.textContent = "你填的端口不对，已自动改成 3000。下面生成的结果用的就是 3000，请确认这正是你想要的。";
+          warnBox.hidden = false;
+        } else {
+          warnBox.hidden = true;
+          warnBox.textContent = "";
+        }
+        var miss = missingFields();
+        if (miss.length) {
+          errBox.textContent = "还差：" + miss.join("、") + " —— 填完整后，下面才会生成配置。";
+          errBox.hidden = false;
+          $("srLink").textContent = "";
+          $("srModule").textContent = "";
+          $("vergeJs").textContent = "";
+          $("flJs").textContent = "";
+          $("ruleCount").textContent = "";
+          setGenEnabled(false);
+          return;
+        }
+        errBox.hidden = true;
+        errBox.textContent = "";
+        setGenEnabled(true);
         var v = vals();
         var ids = selectedGroupIds();
         var custom = parseCustom();
@@ -869,5 +970,32 @@
         download("residential-chain-flclash.js", $("flJs").textContent, "text/javascript");
       });
     </script>
-  </body>
+  <script>
+(function () {
+  function lo7cToast(msg) {
+    var t = document.querySelector(".lo7c-toast");
+    if (!t) { t = document.createElement("div"); t.className = "lo7c-toast"; document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(t._lo7h); t._lo7h = setTimeout(function () { t.classList.remove("show"); }, 1800);
+  }
+  function lo7cCopy(text, msg) {
+    function done() { lo7cToast(msg); }
+    function fb() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { lo7cToast("复制失败，请长按手动复制"); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, fb); } else { fb(); }
+  }
+  document.querySelectorAll("[data-lo7c]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      var v = el.getAttribute("data-lo7c");
+      lo7cCopy(v, v.charAt(0) === "@" ? "已复制 X 账号 " + v : "已复制邮箱 " + v);
+    });
+  });
+})();
+</script>
+</body>
 </html>
