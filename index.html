@@ -151,11 +151,64 @@
       <!-- ================= 购买 ================= -->
       <section class="card">
         <h2>购买 / 补码</h2>
-        <p>店铺主页：<a href="https://loneo7.github.io/">Lo7 工具实验室</a> · 联系卖家邮箱：<a href="mailto:a7758658a@gmail.com">a7758658a@gmail.com</a></p>
+        <p>店铺主页：<a href="https://loneo7.github.io/">Lo7 工具实验室</a> · 联系卖家：</p>
+<style>
+.lo7c{margin:14px 0;padding:14px 16px;border:1px solid rgba(14,165,233,.55);border-radius:12px;background:rgba(14,165,233,.08);text-align:left}
+.lo7c-xrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.lo7c-label{font-weight:700;font-size:15px}
+.lo7c-x{font-size:22px;font-weight:800;color:#0ea5e9;background:none;border:none;cursor:pointer;padding:2px 4px;font-family:inherit}
+.lo7c-x:hover{text-decoration:underline}
+.lo7c-open{font-size:13px;color:#0ea5e9;text-decoration:none;border:1px solid rgba(14,165,233,.55);padding:3px 10px;border-radius:99px}
+.lo7c-hint{font-size:12px;opacity:.65}
+.lo7c-chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;line-height:1.4;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.lo7c-chip svg{width:12px;height:12px;flex:none}
+.lo7c-chip-x{color:#0ea5e9;border:1px solid rgba(14,165,233,.55);background:rgba(14,165,233,.10);font-weight:600}
+.lo7c-chip-m{opacity:.85;border:1px solid rgba(140,160,180,.5)}
+.lo7c-mrow{margin-top:9px;font-size:14px}
+.lo7c-mail{font-size:15px;color:inherit;background:none;border:none;cursor:pointer;padding:0;font-family:inherit;text-decoration:underline;text-underline-offset:3px}
+.lo7c-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(16px);background:#17202a;color:#fff;padding:10px 20px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99999}
+.lo7c-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+<div class="lo7c">
+  <div class="lo7c-xrow">
+    <span class="lo7c-label">联系卖家</span>
+    <button type="button" class="lo7c-x" data-lo7c="@tvbwein" title="点击复制 X 账号">@tvbwein</button><span class="lo7c-chip lo7c-chip-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>点击复制</span>
+    <a class="lo7c-open" href="https://x.com/tvbwein" target="_blank" rel="noopener">打开 X 主页 ↗</a>
+    <span class="lo7c-hint">去 X 搜这个名字就能找到我（回复最快）</span>
+  </div>
+  <div class="lo7c-mrow">邮箱：<button type="button" class="lo7c-mail" data-lo7c="a7758658a@gmail.com" title="点击复制邮箱">a7758658a@gmail.com</button> <span class="lo7c-chip lo7c-chip-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>点击复制</span></div>
+</div>
         <p class="dim">说明：本工具生成的是代理客户端的分流配置，住宅代理需自备；配置效果取决于你的机场节点与住宅代理质量。本工具为效率工具，请用于自有线路的合规用途。授权码一码一机，换设备联系卖家解绑。</p>
       </section>
 
       <footer>固定IP防封号加速神器｜家宽住宅IP链式代理一键生成器（全平台） · Lo7 工具实验室</footer>
     </div>
-  </body>
+  <script>
+(function () {
+  function lo7cToast(msg) {
+    var t = document.querySelector(".lo7c-toast");
+    if (!t) { t = document.createElement("div"); t.className = "lo7c-toast"; document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(t._lo7h); t._lo7h = setTimeout(function () { t.classList.remove("show"); }, 1800);
+  }
+  function lo7cCopy(text, msg) {
+    function done() { lo7cToast(msg); }
+    function fb() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { lo7cToast("复制失败，请长按手动复制"); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, fb); } else { fb(); }
+  }
+  document.querySelectorAll("[data-lo7c]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      var v = el.getAttribute("data-lo7c");
+      lo7cCopy(v, v.charAt(0) === "@" ? "已复制 X 账号 " + v : "已复制邮箱 " + v);
+    });
+  });
+})();
+</script>
+</body>
 </html>
