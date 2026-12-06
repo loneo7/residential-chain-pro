@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>固定IP防封号加速神器｜家宽住宅IP链式代理一键生成器（全平台）</title>
+    <meta name="description" content="填上住宅代理，一键生成小火箭 Shadowrocket、Clash Verge Rev、Clash Party、FlClash（安卓）的链式代理配置：敏感网站固定走住宅 IP，不乱跳、防风控；其余流量照常走机场，速度不受影响。" />
+    <style>
+      * { box-sizing: border-box; }
+      :root {
+        --bg: #0a0f14;
+        --surface: #121a23;
+        --surface-2: #182230;
+        --ink: #e8eef4;
+        --ink-2: #a7b6c4;
+        --ink-3: #6e8091;
+        --line: #243242;
+        --accent: #2fbf8f;
+        --accent-2: #38bdf8;
+        --price: #ffb454;
+        --radius: 16px;
+        --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Segoe UI", sans-serif;
+      }
+      body {
+        margin: 0; color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6;
+        background: radial-gradient(1100px 560px at 85% -140px, rgba(56,189,248,0.14), transparent 60%),
+                    radial-gradient(900px 520px at -10% 0, rgba(47,191,143,0.13), transparent 55%),
+                    var(--bg);
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 40px 18px 52px; }
+      .brand { display: flex; align-items: center; gap: 10px; color: var(--ink-2); font-size: 14px; font-weight: 600; }
+      .brand .dot { width: 10px; height: 10px; border-radius: 3px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+      .brand .pro { padding: 2px 8px; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #06121a; font-size: 12px; font-weight: 800; }
+
+      /* ---------- hero ---------- */
+      .hero { margin: 34px 0 8px; }
+      .hero .hl { margin: 0; line-height: 1.32; letter-spacing: -0.01em; }
+      .hero .hl1 { font-size: clamp(27px, 5.4vw, 42px); font-weight: 800; }
+      .hero .hl2 { font-size: clamp(21px, 4.2vw, 31px); font-weight: 700; margin-top: 14px; }
+      .hero .hl3 { font-size: clamp(21px, 4.2vw, 31px); font-weight: 800; color: var(--accent); letter-spacing: 0.05em; margin-top: 10px; }
+      .hero .hl4 { font-size: clamp(15px, 2.6vw, 18px); color: var(--ink-2); margin-top: 14px; }
+      .hero .hl5 { font-size: clamp(14px, 2.4vw, 16.5px); color: var(--accent-2); margin-top: 12px; }
+      .hero .name { margin-top: 26px; color: var(--ink-3); font-size: 14.5px; }
+      .hero .name b { color: var(--ink-2); }
+
+      .chain { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; margin: 22px 0 6px; }
+      .chain .node { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 9px 13px; font-size: 14px; display: flex; flex-direction: column; }
+      .chain .node span { color: var(--ink-3); font-size: 12px; }
+      .chain .node.exit { border-color: var(--accent); background: #123528; }
+      .chain .arrow { align-self: center; color: var(--ink-3); }
+
+      .cta-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 24px; }
+      .btn {
+        display: inline-block; text-decoration: none; font-weight: 800; font-size: 17px;
+        background: var(--accent); color: #06110c; padding: 13px 26px; border-radius: 12px;
+      }
+      .price { font-size: 26px; font-weight: 800; color: var(--price); }
+      .price small { font-size: 13px; color: var(--ink-3); font-weight: 600; }
+
+      /* ---------- cards ---------- */
+      .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin-top: 18px; }
+      .card h2 { font-size: 18px; margin: 0 0 10px; }
+      .card p, .card li { color: var(--ink-2); font-size: 15px; }
+      .card ul { margin: 6px 0; padding-left: 20px; }
+      .card li { margin: 6px 0; }
+      .card b, .card strong { color: var(--ink); }
+      .plats { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-top: 6px; }
+      .plat { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px; }
+      .plat b { display: block; font-size: 15px; }
+      .plat span { font-size: 12.5px; color: var(--ink-3); }
+      .steps { counter-reset: st; list-style: none; padding: 0; margin: 8px 0 0; }
+      .steps li { counter-increment: st; position: relative; padding-left: 40px; margin: 13px 0; }
+      .steps li::before {
+        content: counter(st); position: absolute; left: 0; top: 1px; width: 26px; height: 26px;
+        border-radius: 8px; background: #123528; color: var(--accent); font-weight: 800; font-size: 14px;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .dim { color: var(--ink-3); font-size: 12.5px; line-height: 1.8; }
+      a { color: var(--accent-2); }
+      footer { margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 12.5px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="brand"><span class="dot"></span> Lo7 工具实验室 <span class="pro">全平台版</span></div>
+
+      <!-- ================= 头版主标题 ================= -->
+      <header class="hero">
+        <p class="hl hl1">只要把你的节点 IP 填进去，程序自动给你把最优路线、网速全部配好</p>
+        <p class="hl hl2">导入手机、电脑、平板，IP 固定不乱跳</p>
+        <p class="hl hl3">不封号 · 不异常 · 网页秒开</p>
+        <p class="hl hl4">本地运营商也看不到你的上网信息，安全又省心</p>
+        <p class="hl hl5">专防各种账号因网络不稳、网速慢而封号——配置好的网络，本身就是加速的网络。</p>
+        <p class="name">产品：<b>固定IP防封号加速神器｜家宽住宅IP链式代理一键生成器（全平台）</b> —— 支持小火箭 Shadowrocket / Clash Verge Rev / Clash Party / FlClash（安卓）</p>
+      </header>
+
+      <div class="chain" aria-hidden="true">
+        <div class="node"><b>机场节点</b><span>跳板 · 平时选它</span></div>
+        <div class="arrow">→</div>
+        <div class="node exit"><b>🏠 住宅出口-勿选</b><span>家宽 IP · 只走敏感网站</span></div>
+        <div class="arrow">→</div>
+        <div class="node"><b>Claude / ChatGPT / Google…</b><span>看到的是同一个住宅 IP</span></div>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn" href="app.html">打开工具（需授权码）</a>
+        <span class="price">¥88 <small>一码一机 · 永久使用</small></span>
+      </div>
+
+      <!-- ================= 痛点 ================= -->
+      <section class="card">
+        <h2>为什么需要它</h2>
+        <ul>
+          <li>用机场节点访问 Claude、ChatGPT、Google，<b>IP 一会儿日本一会儿美国来回跳</b>，还是机房 IP —— 注册要验证、付款失败、动不动触发风控甚至封号。</li>
+          <li>手动配链式代理？教程几十步，四个软件四种配法，<b>小白根本配不明白</b>，配错一步全网断。</li>
+          <li>全部流量走住宅代理又太慢、太费流量 —— 住宅流量是按量花钱的。</li>
+        </ul>
+        <p>这款工具的解法：<b>只有敏感网站走你固定的住宅 IP</b>（经机场节点当跳板，稳），其他网站照常走机场，速度和流量都不浪费。所有设备填同一条住宅代理，网站看到的永远是同一个 IP。</p>
+      </section>
+
+      <!-- ================= 平台 ================= -->
+      <section class="card">
+        <h2>四个平台，一次生成</h2>
+        <div class="plats">
+          <div class="plat"><b>小火箭 Shadowrocket</b><span>iPhone / iPad / Mac · 节点链接 + 规则模块</span></div>
+          <div class="plat"><b>Clash Verge Rev</b><span>Windows / Mac · 扩展脚本一键覆写</span></div>
+          <div class="plat"><b>Clash Party</b><span>Windows / Mac · JavaScript 覆写</span></div>
+          <div class="plat"><b>FlClash</b><span>安卓 · 脚本覆写 + App 进程规则</span></div>
+        </div>
+        <ul>
+          <li><b>规则分组可勾选</b>：Claude / Anthropic、ChatGPT / OpenAI、Google、支付（Stripe / PayPal）、风控验证、X / Telegram、GitHub、交易所，外加自定义域名。</li>
+          <li><b>跳板自动找</b>：Clash 脚本自动识别订阅的主选择组当跳板，你切哪个节点住宅代理就跟哪个；找不到自动建测速组兜底。</li>
+          <li><b>细节都处理了</b>：Anthropic 的 IPv6 段自动拦截回落 IPv4（不然 Claude 会 502）；自动收节点的分组会排除住宅出口，防回路。</li>
+          <li><b>纯本地生成</b>：代理账号密码只在你浏览器里处理，不上传任何服务器。</li>
+        </ul>
+      </section>
+
+      <!-- ================= 怎么用 ================= -->
+      <section class="card">
+        <h2>怎么用（三步）</h2>
+        <ol class="steps">
+          <li><b>买一条静态住宅代理</b>（HTTP 或 SOCKS5，带账号密码），把地址、端口、用户名、密码抄下来。</li>
+          <li><b>打开工具填进去</b>，勾选要走住宅出口的网站分组，四个平台的配置实时生成。</li>
+          <li><b>复制 / 下载，粘贴进你的软件</b>，按页面里的分步说明点几下，打开 IP 检测页核对出口 IP —— 完成。</li>
+        </ol>
+        <p>购买后你会收到：本页链接 + 一个专属授权码（格式 HQ-XXXX-XXXX-XXXX）。打开工具输入授权码激活本设备，即可长期使用。</p>
+      </section>
+
+      <!-- ================= 购买 ================= -->
+      <section class="card">
+        <h2>购买 / 补码</h2>
+        <p>店铺主页：<a href="https://loneo7.github.io/">Lo7 工具实验室</a> · 联系卖家邮箱：<a href="mailto:a7758658a@gmail.com">a7758658a@gmail.com</a></p>
+        <p class="dim">说明：本工具生成的是代理客户端的分流配置，住宅代理需自备；配置效果取决于你的机场节点与住宅代理质量。本工具为效率工具，请用于自有线路的合规用途。授权码一码一机，换设备联系卖家解绑。</p>
+      </section>
+
+      <footer>固定IP防封号加速神器｜家宽住宅IP链式代理一键生成器（全平台） · Lo7 工具实验室</footer>
+    </div>
+  </body>
+</html>
